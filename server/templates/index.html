@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Control ESP32-S3</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>🚗 Panel de control ESP32-S3</h1>
+
+  <div class="controls">
+    <button onclick="send('FORWARD 30')">⬆️ Adelante</button>
+    <div>
+      <button onclick="send('LEFT 25')">⬅️ Izquierda</button>
+      <button onclick="send('STOP')">🟥 Detener</button>
+      <button onclick="send('RIGHT 25')">➡️ Derecha</button>
+    </div>
+    <button onclick="send('BACKWARD 30')">⬇️ Atrás</button>
+  </div>
+
+  <div class="slider">
+    <label>Velocidad: <span id="speedValue">30</span></label>
+    <input type="range" id="speed" min="0" max="100" value="30" oninput="updateSpeed(this.value)">
+  </div>
+
+  <div class="log">
+    <h3>📡 Log</h3>
+    <pre id="logBox"></pre>
+  </div>
+
+  <script>
+    const socket = io();
+    function send(cmd) {
+      const speed = document.getElementById('speed').value;
+      if (cmd.includes('FORWARD') || cmd.includes('BACKWARD') || cmd.includes('LEFT') || cmd.includes('RIGHT'))
+        cmd = cmd.split(' ')[0] + ' ' + speed;
+      socket.emit('command', cmd);
+    }
+    function updateSpeed(v) {
+      document.getElementById('speedValue').textContent = v;
+    }
+    socket.on('log', msg => {
+      const box = document.getElementById('logBox');
+      box.textContent += msg + "\n";
+      box.scrollTop = box.scrollHeight;
+    });
+  </script>
+</body>
+</html>
