@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "init.c"
+        "bldc_pwm.c"
+        "as5600_lib.c"
+        "bno055.c"
+    INCLUDE_DIRS
+        "."
+    PRIV_REQUIRES
+        driver
+        esp_wifi
+        esp_event
+        esp_netif
+        lwip
+        nvs_flash
+        spi_flash
+)
+

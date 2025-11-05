@@ -1,0 +1,34 @@
+menu "Car Control Configuration"
+
+config APP_WIFI_SSID
+    string "Wi-Fi SSID"
+    default "MANU_RED 2.4"
+    help
+        Nombre de la red Wi-Fi (modo estación) a la que se conectará la ESP32-S3.
+
+config APP_WIFI_PASSWORD
+    string "Wi-Fi Password"
+    default "sborion0402"
+    help
+        Contraseña de la red Wi-Fi. Puede dejarse vacío si la red no utiliza contraseña.
+
+config APP_SERVER_IP
+    string "Python server IPv4"
+    default "192.168.80.14"
+    help
+        Dirección IPv4 del servidor Python que enviará las órdenes de movimiento.
+
+config APP_SERVER_PORT
+    int "Python server TCP port"
+    default 9000
+    help
+        Puerto TCP del servidor Python que enviará las órdenes de movimiento.
+
+config APP_MOTOR_DEFAULT_PERCENT
+    int "Motor default percent"
+    range 0 100
+    default 25
+    help
+        Porcentaje de potencia base aplicado a los motores cuando se reciba una orden sin parámetro explícito.
+
+endmenu
